@@ -8,8 +8,17 @@ import { build, createServer, preview } from 'vite';
 
 const require = createRequire(import.meta.url);
 const cjs = require('ui-library');
-assert.match(import.meta.resolve('ui-library'), /\/dist\/esm\/index\.mjs$/);
-assert.match(require.resolve('ui-library'), /[/\\]dist[/\\]cjs[/\\]index\.js$/);
+const esmEntry = new URL(import.meta.resolve('ui-library'));
+const cjsEntry = require.resolve('ui-library');
+assert.match(esmEntry.pathname, /\/dist\/esm\/index\.mjs$/);
+assert.match(cjsEntry, /[/\\]dist[/\\]cjs[/\\]index\.js$/);
+for (const entry of [esmEntry, cjsEntry]) {
+    const resolveFromLibrary = createRequire(entry).resolve;
+    for (const dependency of ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client']) {
+        assert.equal(resolveFromLibrary(dependency), require.resolve(dependency),
+            `The app and ${entry} must share ${dependency}`);
+    }
+}
 const componentExports = ['Card', 'Chip', 'ChipType', 'Icon', 'MunichCard'];
 for (const library of [esm, cjs]) {
     assert.deepEqual(Object.keys(library).sort(), componentExports);

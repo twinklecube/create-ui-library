@@ -20,8 +20,12 @@ function npm(args, cwd = root, capture = false) {
 }
 
 try {
-    npm(['run', 'build']);
     const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+    for (const dependency of ['react', 'react-dom']) {
+        assert(manifest.peerDependencies?.[dependency], `Missing peer dependency: ${dependency}`);
+        assert(!manifest.dependencies?.[dependency], `Unexpected runtime dependency: ${dependency}`);
+    }
+
     const packed = JSON.parse(npm(['pack', '--json', '--pack-destination', temp], root, true));
     const pack = Array.isArray(packed) ? packed[0] : packed[manifest.name];
     const tarball = join(temp, pack.filename);
