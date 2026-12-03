@@ -1,4 +1,3 @@
-import React from 'react';
 import {CityName, ChipWrapper, Image, ImageWrapper} from "./style";
 import {Chip, ChipType} from "../chip";
 import munichBg from "../../assets/images/olympia-park-munich-min.jpg";

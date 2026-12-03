@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import {styled} from "styled-components";
 import customFont from "../../assets/fonts/big-party-blue.woff2";
 
 export const ImageWrapper = styled.div`

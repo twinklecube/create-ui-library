@@ -1,4 +1,5 @@
 const path = require("path");
+const { existsSync } = require("node:fs");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const appdir = "twinklecube";
@@ -14,6 +15,7 @@ module.exports = {
   devtool: "eval-source-map",
   devServer: {
     port: 3030,
+    static: existsSync(path.join(__dirname, "public")),
     historyApiFallback: true,
     open: true,
   },

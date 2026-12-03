@@ -3,7 +3,7 @@
 <h2>Install:</h2>
 
 `npx @twinklecube/create-ui-library ui-library`
-required node version 18.17.0 or higher<br />
+Recommended development runtime is Node.js 26.14.0 with npm 12.2.3. Run `nvm use` from the generated project if you use nvm.<br />
 <br />
 Here the 'ui-library' is the package/directory name... so, it's your choice<br />
 This command will create a folder called 'ui-library' and install the project there<br />
@@ -12,7 +12,7 @@ This command will create a folder called 'ui-library' and install the project th
 This command will install the package in the current directory
 
 <ul>
-    <li>React 18</li>
+    <li>React 19 for the demo and starter project</li>
     <li>typescript</li>
     <li>css, css modules</li>
     <li>scss/sass, modules</li>
@@ -91,11 +91,11 @@ modules as well as styled-components are enabled in default
 
 <h3>styled-components</h3>
 
-version 5.3.6
+version 6.7.0
 <br />
 styled-components are installed and ready to use
 <br /> just import as usual and that's it
-<br /> `import styled from "styled-components"`
+<br /> `import { styled } from "styled-components"`
 
 <h3>@emotion</h3>
 

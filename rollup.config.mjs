@@ -1,4 +1,4 @@
-import {babel} from '@rollup/plugin-babel';
+import {transformAsync} from "@babel/core";
 import resolve from '@rollup/plugin-node-resolve';
 import commonjs from "@rollup/plugin-commonjs";
 import postcss from "rollup-plugin-postcss";
@@ -19,11 +19,14 @@ export default {
     output: [
         {
             dir: './dist/cjs/',
-            format: 'cjs'
+            format: 'cjs',
+            interop: 'auto'
         },
         {
             dir: './dist/esm/',
-            format: 'esm'
+            format: 'esm',
+            entryFileNames: '[name].mjs',
+            chunkFileNames: '[name]-[hash].mjs'
         },
     ],
     plugins: [
@@ -42,11 +45,15 @@ export default {
             'process.env.NODE_ENV': JSON.stringify('production'),
             preventAssignment: true
         }),
-        babel({
-            extensions: extensions,
-            babelHelpers: 'bundled',
-            exclude: ['node_modules/**']
-        }),
+        {
+            name: 'babel',
+            transform(code, filename) {
+                if (/[/\\]node_modules[/\\]/.test(filename) || !extensions.some(extension => filename.endsWith(extension))) {
+                    return null;
+                }
+                return transformAsync(code, {filename, sourceMaps: true});
+            }
+        },
         url({
             include : [
                 '**/*.svg', '**/*.png', '**/*.jp(e)?g', '**/*.gif', '**/*.webp', '**/*.woff2', '**/*.woff',
@@ -56,7 +63,5 @@ export default {
         }),
         terser()
     ],
-    external: [
-        ...peerDependencies
-    ]
+    external: id => peerDependencies.some(dependency => id === dependency || id.startsWith(dependency + "/"))
 }

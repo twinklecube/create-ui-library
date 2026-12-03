@@ -1,10 +1,7 @@
-import styled from "styled-components";
-import {ChipType} from "./types";
-
+import {styled} from "styled-components";
 interface ChipWrapperProps {
-    type?: ChipType;
-    error?: boolean;
-    active?: boolean;
+    $error?: boolean;
+    $active?: boolean;
 }
 
 export const ChipWrapper = styled.div<ChipWrapperProps>`
@@ -12,7 +9,7 @@ export const ChipWrapper = styled.div<ChipWrapperProps>`
     display: inline-flex;
     gap: 10px;
     border-radius: 15px;
-    border: ${props => `1px solid ${props.error ? '#E0144C' : props.active ? '#81C6E8' : '#C6950A'}`};
+    border: ${props => `1px solid ${props.$error ? '#E0144C' : props.$active ? '#81C6E8' : '#C6950A'}`};
     cursor: pointer;
     background-color: white;
     font-family: Arial;
