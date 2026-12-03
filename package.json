@@ -1,6 +1,6 @@
 {
   "name": "@twinklecube/create-ui-library",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "twinklecube ui - a react library to create and manage UIs... ",
   "bin": "./bin/cli.js",
   "main": "dist/cjs/index.js",
@@ -10,7 +10,7 @@
     "/dist"
   ],
   "scripts": {
-    "build": "rimraf dist && rollup -c && tsc",
+    "build": "rimraf dist && rollup -c && tsc -p tsconfig.build.json",
     "start": "webpack serve"
   },
   "repository": {
