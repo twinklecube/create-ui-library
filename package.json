@@ -1,16 +1,29 @@
 {
   "name": "@twinklecube/create-ui-library",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "twinklecube ui - a react library to create and manage UIs... ",
   "bin": "./bin/cli.js",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.mjs",
   "types": "dist/esm/src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.mts",
+        "default": "./dist/esm/index.mjs"
+      },
+      "require": {
+        "types": "./dist/esm/src/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
   "files": [
     "/dist"
   ],
   "scripts": {
     "build": "rimraf dist && rollup -c && tsc -p tsconfig.build.json",
+    "test:release": "node scripts/release-smoke.mjs",
     "start": "webpack serve"
   },
   "repository": {

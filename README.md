@@ -1,193 +1,57 @@
-<h1>twinklecubeUI is a React ui component library</h1>
+# TwinkleCube UI
 
-<h2>Install:</h2>
+## Install in a React app
 
-`npx @twinklecube/create-ui-library ui-library`
-Recommended development runtime is Node.js 26.14.0 with npm 12.2.3. Run `nvm use` from the generated project if you use nvm.<br />
-<br />
-Here the 'ui-library' is the package/directory name... so, it's your choice<br />
-This command will create a folder called 'ui-library' and install the project there<br />
-`npx @twinklecube/create-ui-library .`
-<br />
-This command will install the package in the current directory
+Install the npm package under the `ui-library` alias to use the import shown below.
 
-<ul>
-    <li>React 19 for the demo and starter project</li>
-    <li>typescript</li>
-    <li>css, css modules</li>
-    <li>scss/sass, modules</li>
-    <li>less, less modules</li>
-    <li>styled-components</li>
-    <li>@emotion</li>
-</ul>
+```sh
+npm install ui-library@npm:@twinklecube/create-ui-library "styled-components@^6.1.11"
+```
 
-<h2>Run in development server:</h2>
+For a local release build, run `npm run build` and `npm pack` in the library checkout. In the consumer app, use the same alias for the resulting tarball.
 
-`npm start`
-<br />
-This command will start the development server on port 3030
+```sh
+npm install ui-library@file:/path/to/twinklecube-create-ui-library-0.4.0.tgz
+```
 
-<h2>Build:</h2>
+The required peers are React and React DOM at matching versions in `^18.3.1 || ^19.0.0`, and styled-components at `^6.1.11`. Keep the React version already used by your app. In a TypeScript app, install the corresponding major versions of `@types/react` and `@types/react-dom`.
 
-`npm run build`
-<br />
-This command will create the 'dist' folder and put the bundled files there
+```tsx
+import { Card } from 'ui-library';
 
-<h2>
-    Documentation
-</h2>
-css and modules, sass/scss and modules, less and 
-modules as well as styled-components are enabled in default
+export default function App() {
+    return <Card>Hello from TwinkleCube</Card>;
+}
+```
 
-<h3>How to create a new component</h3>
+Card styles are applied automatically. MunichCard embeds its photo and WOFF2 font as data URLs, so it works without copying asset files into the app. If your app uses a Content Security Policy, allow `data:` in `img-src` and `font-src` to display those assets.
 
-<ul>
-    <li>
-        Create a new folder inside src > components 
-        with your component name. (eg. 'button')
-    </li>
-    <li>
-        Inside the newly created folder, create your 
-        corrensponding react file. 
-        <br />(eg. Button.tsx)
-        <br />your component code goes there.
-    </li>
-</ul>
+## Create and develop a component library
 
-<h3>How to include your component in the twincklecube dashbord</h3>
+The scaffolder creates a library project with the TwinkleCube demo. Pass a directory name or use `.` for the current directory.
 
-<ul>
-    <li>
-        Inside the component folder created previously, create the corresponding 
-        .twinklecube.tsx file (eg. Button.twinklecube.tsx)
-    </li>
-    <li>
-        Inside this file import the component file
-        <br />
-        `import Button from './Button'`
-        <br />
-    </li>
-    <li>
-        Try our component with whatever the props, types, etc... you have defined.
-        <br /> you can see an example component 'Chip'.
-    </li>
-    <li>
-        Inside the 'twinklecube' folder, in the SideNav component, create a new 
-        route for the newly created component
-        <br /> you may follow the patters
-    </li>
-    <li>
-        Inside the 'twinklecube' folder, in the 'Container' component
-        import the new '.twinklecube.tsx' component.
-        <br />eg. 'import ButtonTwinklecube from "../../../src/components/button/Button.twinklecube"';
-        <br /> and expose the component to the route created previously
-        <br /> you may follow the pattern
-    </li>
-    <li>
-        Now you are good to go!!!
-        <br /> Your component is on the twinklecube dashboard 
-    </li>
-</ul>
+```sh
+npx @twinklecube/create-ui-library ui-library
+cd ui-library
+npm start
+```
 
-<h3>styled-components</h3>
+The demo runs on port 3030. The repository's recommended development environment is Node.js 26.14.0 and npm 12.2.3. Use `nvm use` to select the Node version from `.nvmrc`.
 
-version 6.7.0
-<br />
-styled-components are installed and ready to use
-<br /> just import as usual and that's it
-<br /> `import { styled } from "styled-components"`
+Add components under `src/components` and export their public API through the component barrel files. To preview a component in the demo, add its `.twinklecube.tsx` example and register it in the demo's `SideNav` and `Container`.
 
-<h3>@emotion</h3>
+The demo supports CSS, Sass and Less, including CSS modules, and includes styled-components. To use Emotion in your own library, install `@emotion/styled`.
 
-install emotion. <br />
-`npm i @emotion/styled`
-<br />
-then, just import as usual. you are good to go.<br />
-`import styled from @emotion/styled`
+## Verify a release
 
-<h3>Limitations with styled-components and @emotion</h3>
+Run the smoke test from a library checkout with its development dependencies installed.
 
-if you use styled-components or @emotion in this ui-library, please be mindful, that,
+```sh
+npm run test:release
+```
 
-<ol>
-    <li>you upload the library to a remote repository (eg. github, bitbucket, etc...) first</li>
-    <li>
-        and then install the ui-library in to any of your intended apps from the remote repository<br />
-        eg. `npm install git+https://github.com/your-user-name/your-repo-name.git`
-    </li>
-</ol>
+The smoke test needs npm registry access and headless Chrome. It uses installed Google Chrome by default. Set `CHROME_PATH` to a Chrome or Chromium executable to use a different installation.
 
-if you install the ui-library in another app locally <br />
-eg:<br />
-`npm i ../ui-library` or <br />
-`npm link ui-library` <br />
+The test builds and packs the library, inspects the tarball, and installs it into temporary Vite + React + TypeScript apps. It checks Node's CommonJS and ESM entry points, TypeScript resolution, Card styling, and MunichCard's image and font in both Vite development and production under React 18 and 19.
 
-you will get `invalid hook call` runtime error when you run your app on devServer or when you
-run your app through the `dist` folder<br />
-This seems like a wierd bug... and anyone out there is most welcome to have a look :) <br />
-`npm clone https://github.com/twinklecube/create-ui-library.git`
-
-<h3>Assets - images/fonts</h3>
-
-assets are copied in to the `dist` folder and NOT base64 encoded <br />
-
-Following formats are supported<br />
-Image formats: `jpg, jpeg, svg, png, gif, webp`<br />
-Font formats: `woff2, woff, eot, ttf, otf`<br />
-
-<h4>Add any other image or font format</h4>
-
-Step 1: open `webpack.config.js` which is located in the root folder<br />
-Step 2: find `test: /\.(jpg|jpeg|png|gif|svg|webp|woff|woff2|eot|ttf|otf)$/i`<br />
-Step 4: include the new file/format extension in this list seperated by a pipe character<br />
-Step 5: open `rollup.config.js` which is located in the root folder<br />
-Step 6: find `include : [
-'**/*.svg', '**/*.png', '**/*.jp(e)?g', '**/*.gif', '**/*.webp', '**/*.woff2', '**/*.woff',
-'**/*.ttf', '**/*.otf', '**/*.eot'
-]`<br />
-Step 7: include the new file/format extension in this array seperated by a comma. eg `'**/*.your-file-extension'`<br />
-Step 5: open `module.d.ts` which is located in the src folder<br />
-Step 6: add `declare module *.your-file-extension;` at the end of the file.<br />
-
-<h4>How to use assets in your app</h4>
-
-when this project is built, assets(images/fonts) are copied in to the dist folder. <br />
-in your app, you have to copy these assets in to the build folder (eg. `dist` folder)
-of the app in order to be referenced and served correctly<br />
-for example you can do the following in your webpack config file
-
-`const CopyPlugin = require('copy-webpack-plugin');`
-
-`module.exports = {`
-
-    plugins: [
-        new CopyPlugin({
-            patterns: [
-                {
-                    from: path.resolve(__dirname, 'node_modules', '<your-ui-library>', 'dist', 'esm', 'images'),
-                    to: path.join(__dirname, 'dist', 'images'),
-                    noErrorOnMissing: true
-                },
-                {
-                    from: path.resolve(__dirname, 'node_modules', <your-ui-library>', 'dist', 'esm', 'fonts'),
-                    to: path.join(__dirname, 'dist', 'fonts'),
-                    noErrorOnMissing: true
-                }
-            ]
-        })
-    ]
-
-`}`
-
-<h3>
-    More documentation and features will follow
-</h3>
-
-<h3>
-    Please note, that twinklecube is very new... there may be many hiccups.
-</h3>
-
-please be good enough to inform us about any bugs <br />
-<a href="https://github.com/twinklecube/create-ui-library/issues">
-https://github.com/twinklecube/create-ui-library/issues
-</a>
+[Report an issue](https://github.com/twinklecube/create-ui-library/issues)

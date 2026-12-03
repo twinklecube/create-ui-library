@@ -26,7 +26,17 @@ export default {
             dir: './dist/esm/',
             format: 'esm',
             entryFileNames: '[name].mjs',
-            chunkFileNames: '[name]-[hash].mjs'
+            chunkFileNames: '[name]-[hash].mjs',
+            plugins: [{
+                name: 'esm-declaration-entry',
+                generateBundle() {
+                    this.emitFile({
+                        type: 'asset',
+                        fileName: 'index.d.mts',
+                        source: 'export * from "./src/index.js";\n'
+                    });
+                }
+            }]
         },
     ],
     plugins: [
@@ -51,7 +61,7 @@ export default {
                 if (/[/\\]node_modules[/\\]/.test(filename) || !extensions.some(extension => filename.endsWith(extension))) {
                     return null;
                 }
-                return transformAsync(code, {filename, sourceMaps: true});
+                return transformAsync(code, {filename, sourceMaps: true, envName: 'production'});
             }
         },
         url({
@@ -59,7 +69,8 @@ export default {
                 '**/*.svg', '**/*.png', '**/*.jp(e)?g', '**/*.gif', '**/*.webp', '**/*.woff2', '**/*.woff',
                 '**/*.ttf', '**/*.otf', '**/*.eot'
             ],
-            fileName: '[dirname][hash][extname]'
+            // Data URLs work in dependency prebundles and in both Node entry points.
+            limit: Infinity
         }),
         terser()
     ],

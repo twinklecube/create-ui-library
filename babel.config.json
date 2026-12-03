@@ -4,6 +4,11 @@
     ["@babel/preset-env", { "modules": false }],
     ["@babel/preset-react", { "runtime": "automatic" }]
   ],
+  "env": {
+    "production": {
+      "presets": [["@babel/preset-react", { "runtime": "automatic", "development": false }]]
+    }
+  },
   "plugins": [
     ["polyfill-corejs3", { "method": "usage-global", "version": "3.51" }]
   ]
