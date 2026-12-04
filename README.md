@@ -3,8 +3,56 @@
 <h2>Install:</h2>
 
 `npx @twinklecube/create-ui-library ui-library`
-required node version 18.17.0 or higher<br />
-<br />
+required node version 18.17.0 or higher
+
+## Recommended local development setup
+Include the ui-library and the app (eg. my-app) in a npm workspace.\
+(*or any other workspace. This guide follows the npm workspace approach.*)
+
+```
+my-monorepo/
+├── ui-library/
+├── my-app/
+└── package.json
+```
+
+In `my-monorepo/package.json` add the following:
+```json
+{
+  "private": true,
+  "workspaces": [
+    "ui-library",
+    "my-app"
+  ]
+}
+```
+
+In `my-app/package.json` add inside `dependencies`: 
+```
+{
+    ...
+    "dependencies": {
+        "ui-library": "1.0.0",
+        ...
+    }
+    ...
+}
+```
+**Make sure to change the version (1.0.0) accordingly if not freshly installed*
+
+From the monorepo root folder, run the following command:\
+`npm install`
+
+Inside the `ui-library` folder, run the following command:\
+`npm run dev`
+
+Inside the `my-app` folder, run the following command:\
+`npm run dev`
+
+Now you are good to go with the development. Your changes inside the `ui-library` will be reflected live in `ui-library app` dashboard as well as in the `my-app`.
+
+## Production setup
+
 Here the 'ui-library' is the package/directory name... so, it's your choice<br />
 This command will create a folder called 'ui-library' and install the project there<br />
 `npx @twinklecube/create-ui-library .`

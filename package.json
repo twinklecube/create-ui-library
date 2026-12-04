@@ -23,6 +23,7 @@
   ],
   "scripts": {
     "build": "rimraf dist && rollup -c && tsc -p tsconfig.build.json",
+    "dev": "node scripts/dev.mjs",
     "prepack": "npm run build",
     "test:release": "node scripts/release-smoke.mjs",
     "start": "webpack serve"
