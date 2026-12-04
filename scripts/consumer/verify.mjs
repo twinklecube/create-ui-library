@@ -14,7 +14,7 @@ assert.match(esmEntry.pathname, /\/dist\/esm\/index\.mjs$/);
 assert.match(cjsEntry, /[/\\]dist[/\\]cjs[/\\]index\.js$/);
 for (const entry of [esmEntry, cjsEntry]) {
     const resolveFromLibrary = createRequire(entry).resolve;
-    for (const dependency of ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client']) {
+    for (const dependency of ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', 'styled-components']) {
         assert.equal(resolveFromLibrary(dependency), require.resolve(dependency),
             `The app and ${entry} must share ${dependency}`);
     }

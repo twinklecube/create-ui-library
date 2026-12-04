@@ -21,7 +21,7 @@ function npm(args, cwd = root, capture = false) {
 
 try {
     const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-    for (const dependency of ['react', 'react-dom']) {
+    for (const dependency of ['react', 'react-dom', 'styled-components']) {
         assert(manifest.peerDependencies?.[dependency], `Missing peer dependency: ${dependency}`);
         assert(!manifest.dependencies?.[dependency], `Unexpected runtime dependency: ${dependency}`);
     }

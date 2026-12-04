@@ -105,27 +105,17 @@ install emotion. <br />
 then, just import as usual. you are good to go.<br />
 `import styled from @emotion/styled`
 
-<h3>Limitations with styled-components and @emotion</h3>
+<h3>Using the library in a React app</h3>
 
-if you use styled-components or @emotion in this ui-library, please be mindful, that,
+Install the published package with `npm install @twinklecube/create-ui-library`
+and import components with `import { Card } from '@twinklecube/create-ui-library'`.
+React, React DOM, and styled-components are peer dependencies shared with the app.
 
-<ol>
-    <li>you upload the library to a remote repository (eg. github, bitbucket, etc...) first</li>
-    <li>
-        and then install the ui-library in to any of your intended apps from the remote repository<br />
-        eg. `npm install git+https://github.com/your-user-name/your-repo-name.git`
-    </li>
-</ol>
-
-if you install the ui-library in another app locally <br />
-eg:<br />
-`npm i ../ui-library` or <br />
-`npm link ui-library` <br />
-
-you will get `invalid hook call` runtime error when you run your app on devServer or when you
-run your app through the `dist` folder<br />
-This seems like a wierd bug... and anyone out there is most welcome to have a look :) <br />
-`npm clone https://github.com/twinklecube/create-ui-library.git`
+To try a local build, run `npm pack` in the library directory, then run
+`npm install ../create-ui-library/<tarball-name>.tgz` in the sibling app.
+The tarball uses the same package layout as a registry install. A symlink created
+by `npm link` or a default local directory install can resolve React from the
+library checkout's own `node_modules`, causing an invalid hook call.
 
 <h3>Assets - images/fonts</h3>
 
