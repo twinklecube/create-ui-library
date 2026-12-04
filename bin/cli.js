@@ -2,11 +2,11 @@
 
 const fs = require('fs');
 
-const {execSync} = require('child_process');
+const { execSync } = require('child_process');
 
 const runCommand = command => {
     try {
-        execSync(`${command}`, {stdio: 'inherit'});
+        execSync(`${command}`, { stdio: 'inherit' });
     } catch (e) {
         console.error(`Failed to execute ${command}`, e);
         return false;
@@ -16,7 +16,7 @@ const runCommand = command => {
 
 const repoName = process.argv[2];
 const gitCheckoutCommand = `git clone --depth 1 https://github.com/twinklecube/create-ui-library.git ${repoName}/temp`;
-const packageName = repoName !== '.'? repoName : 'ui-library'
+const packageName = repoName !== '.' ? repoName : 'ui-library'
 
 const installDepsCommand = `cd ${repoName} && npm install`;
 const setupNameCommand = `cd ${repoName} && npm pkg set name=${packageName}`;
@@ -28,19 +28,19 @@ console.log(`\nCreating a new TwinkleCube UI app...`);
 
 console.log(`\nCloning the repository...\n`);
 const checkedOut = runCommand(gitCheckoutCommand);
-if(!checkedOut) process.exit(-1);
+if (!checkedOut) process.exit(-1);
 
-if(fs.existsSync(`./${repoName}/temp/.git`)) {
-    fs.rmSync(`./${repoName}/temp/.git`, {recursive: true, force: true})
+if (fs.existsSync(`./${repoName}/temp/.git`)) {
+    fs.rmSync(`./${repoName}/temp/.git`, { recursive: true, force: true })
 };
-if(fs.existsSync(`./${repoName}/temp/dist`)) {
-    fs.rmSync(`./${repoName}/temp/dist`, {recursive: true, force: true})
+if (fs.existsSync(`./${repoName}/temp/dist`)) {
+    fs.rmSync(`./${repoName}/temp/dist`, { recursive: true, force: true })
 };
-if(fs.existsSync(`./${repoName}/temp/.gitignore`)) {
+if (fs.existsSync(`./${repoName}/temp/.gitignore`)) {
     fs.rmSync(`./${repoName}/temp/.gitignore`)
 };
-fs.cpSync(`./${repoName}/temp`, `./${repoName}`, {recursive: true});
-fs.rmSync(`./${repoName}/temp/`, {recursive: true, force: true});
+fs.cpSync(`./${repoName}/temp`, `./${repoName}`, { recursive: true });
+fs.rmSync(`./${repoName}/temp/`, { recursive: true, force: true });
 
 console.log(`\nSetting up the project...`);
 runCommand(setupNameCommand);
@@ -50,11 +50,11 @@ runCommand(deleteRepository);
 
 console.log(`\nInstalling dependencies...\n`);
 const installedDeps = runCommand(installDepsCommand);
-if(!installedDeps) process.exit(-1);
+if (!installedDeps) process.exit(-1);
 
-fs.rmSync(`./${repoName}/bin`, {recursive: true, force: true});
+fs.rmSync(`./${repoName}/bin`, { recursive: true, force: true });
 
 console.log("\nHappy hacking!!!\n");
 console.log("you may start by typing the following\n");
-const startScript = repoName !== '.'? `cd ${repoName} && npm start\n` : 'npm start\n';
+const startScript = repoName !== '.' ? `cd ${repoName} && npm run dev\n` : 'npm run dev\n';
 console.log(startScript);

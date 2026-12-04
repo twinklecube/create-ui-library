@@ -2,7 +2,7 @@
 
 <h2>Install:</h2>
 
-`npx @twinklecube/create-ui-library ui-library`
+`npx @twinklecube/create-ui-library@latest ui-library`
 required node version 18.17.0 or higher
 
 ## Recommended local development setup
