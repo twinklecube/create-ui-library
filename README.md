@@ -1,9 +1,17 @@
-<h1>twinklecubeUI is a React ui component library</h1>
+# twinklecube is a React ui component library for developers
+### *typescript, react 19, node 22*
 
 <h2>Install:</h2>
 
-`npx @twinklecube/create-ui-library@latest ui-library`
-required node version 18.17.0 or higher
+`npx @twinklecube/create-ui-library@latest ui-library`\
+Here the 'ui-library' is the package/directory name... so, it's your choice\
+This command will create a folder called 'ui-library' and install the project there
+
+
+Or install the package in the current directory\
+`npx @twinklecube/create-ui-library .`
+
+**This guide assumes the ui library name is `ui-library`*
 
 ## Recommended local development setup
 Include the ui-library and the app (eg. my-app) in a npm workspace.\
@@ -38,7 +46,7 @@ In `my-app/package.json` add inside `dependencies`:
     ...
 }
 ```
-**Make sure to change the version (1.0.0) accordingly if not freshly installed*
+**Make sure to change the name and version accordingly*
 
 From the monorepo root folder, run the following command:\
 `npm install`
@@ -52,16 +60,18 @@ Inside the `my-app` folder, run the following command:\
 Now you are good to go with the development. Your changes inside the `ui-library` will be reflected live in `ui-library app` dashboard as well as in the `my-app`.
 
 ## Production setup
+1. Push your ui library to a git repository
+2. Install the git repo in your react app *(eg. in my-app, npm install github:twinklecube/ui-library)*
+3. Import your UI components in any of the components in your react app and use them *(eg. in App.tsx in my-app, import { Card } from '@twinklecube/ui-library')*
+
+And thet's it.. you are good to go.´ 🚀
 
 
-Here the 'ui-library' is the package/directory name... so, it's your choice<br />
-This command will create a folder called 'ui-library' and install the project there<br />
-`npx @twinklecube/create-ui-library .`
-<br />
-This command will install the package in the current directory
+
+## UI Library specifications
 
 <ul>
-    <li>React 18</li>
+    <li>React 19</li>
     <li>typescript</li>
     <li>css, css modules</li>
     <li>scss/sass, modules</li>
@@ -70,135 +80,78 @@ This command will install the package in the current directory
     <li>@emotion</li>
 </ul>
 
-<h2>Run in development server:</h2>
+## Documentation
 
-`npm start`
-<br />
-This command will start the development server on port 3030
-
-<h2>Build:</h2>
-
-`npm run build`
-<br />
-This command will create the 'dist' folder and put the bundled files there
-
-<h2>
-    Documentation
-</h2>
 css and modules, sass/scss and modules, less and 
 modules as well as styled-components are enabled in default
 
-<h3>How to create a new component</h3>
+### How to create a new component
+ - Create a new folder inside src > components with your component name. (eg. 'button')
+ - Inside the newly created folder, create your corrensponding react file.\
+        *(eg. Button.tsx)*
 
-<ul>
-    <li>
-        Create a new folder inside src > components 
-        with your component name. (eg. 'button')
-    </li>
-    <li>
-        Inside the newly created folder, create your 
-        corrensponding react file. 
-        <br />(eg. Button.tsx)
-        <br />your component code goes there.
-    </li>
-</ul>
+### How to include your component in the twincklecube dashbord
+- Inside the component folder created previously, create the corresponding .twinklecube.tsx file\
+*(eg. `Button.twinklecube.tsx`)*
+- Inside this file import the component file\
+`import Button from './Button'`
+- Try out the component with the props, types, etc... you have defined.\
+you can see an example component `Chip`.
+- Inside the `twinklecube > components` folder, in the `SideNav` component, create a new route for the newly created component\
+*you may follow the pattern*
+- Inside the `twinklecube > components` folder, in the `Container` component import the new `.twinklecube.tsx` component.\
+        *eg.\
+        `import ButtonTwinklecube from "../../../src/components/button/Button.twinklecube"`\
+        and expose the component to the route created previously\
+        you may follow the pattern*
+- Now you are good to go!!!\
+Your component is on the twinklecube dashboard. 
 
-<h3>How to include your component in the twincklecube dashbord</h3>
+### styled-components
 
-<ul>
-    <li>
-        Inside the component folder created previously, create the corresponding 
-        .twinklecube.tsx file (eg. Button.twinklecube.tsx)
-    </li>
-    <li>
-        Inside this file import the component file
-        <br />
-        `import Button from './Button'`
-        <br />
-    </li>
-    <li>
-        Try our component with whatever the props, types, etc... you have defined.
-        <br /> you can see an example component 'Chip'.
-    </li>
-    <li>
-        Inside the 'twinklecube' folder, in the SideNav component, create a new 
-        route for the newly created component
-        <br /> you may follow the patters
-    </li>
-    <li>
-        Inside the 'twinklecube' folder, in the 'Container' component
-        import the new '.twinklecube.tsx' component.
-        <br />eg. 'import ButtonTwinklecube from "../../../src/components/button/Button.twinklecube"';
-        <br /> and expose the component to the route created previously
-        <br /> you may follow the pattern
-    </li>
-    <li>
-        Now you are good to go!!!
-        <br /> Your component is on the twinklecube dashboard 
-    </li>
-</ul>
+styled-components are installed and ready to use\
+just import as usual and that's it\
+`import styled from "styled-components"`
 
-<h3>styled-components</h3>
-
-version 5.3.6
-<br />
-styled-components are installed and ready to use
-<br /> just import as usual and that's it
-<br /> `import styled from "styled-components"`
-
-<h3>@emotion</h3>
-
-install emotion. <br />
-`npm i @emotion/styled`
-<br />
-then, just import as usual. you are good to go.<br />
+### @emotion
+- install emotion.\
+`npm i @emotion/styled`\
+- then, just import as usual. you are good to go.\
 `import styled from @emotion/styled`
 
-<h3>Using the library in a React app</h3>
+### Assets - images/fonts
 
-Install the published package with `npm install @twinklecube/create-ui-library`
-and import components with `import { Card } from '@twinklecube/create-ui-library'`.
-React, React DOM, and styled-components are peer dependencies shared with the app.
+assets are copied in to the `dist` folder and NOT base64 encoded
 
-To try a local build, run `npm pack` in the library directory, then run
-`npm install ../create-ui-library/<tarball-name>.tgz` in the sibling app.
-The tarball uses the same package layout as a registry install. A symlink created
-by `npm link` or a default local directory install can resolve React from the
-library checkout's own `node_modules`, causing an invalid hook call.
+Following formats are supported
+- Image formats: `jpg, jpeg, svg, png, gif, webp`
+- Font formats: `woff2, woff, eot, ttf, otf`
 
-<h3>Assets - images/fonts</h3>
+#### Add any other image or font format
 
-assets are copied in to the `dist` folder and NOT base64 encoded <br />
-
-Following formats are supported<br />
-Image formats: `jpg, jpeg, svg, png, gif, webp`<br />
-Font formats: `woff2, woff, eot, ttf, otf`<br />
-
-<h4>Add any other image or font format</h4>
-
-Step 1: open `webpack.config.js` which is located in the root folder<br />
-Step 2: find `test: /\.(jpg|jpeg|png|gif|svg|webp|woff|woff2|eot|ttf|otf)$/i`<br />
-Step 4: include the new file/format extension in this list seperated by a pipe character<br />
-Step 5: open `rollup.config.js` which is located in the root folder<br />
-Step 6: find `include : [
+- Step 1: open `webpack.config.js` which is located at the root of the project
+- Step 2: find `test: /\.(jpg|jpeg|png|gif|svg|webp|woff|woff2|eot|ttf|otf)$/i`
+- Step 4: include the new file/format extension in this list seperated by a pipe character
+- Step 5: open `rollup.config.mjs` which is located at the root of the project
+- Step 6: find `include : [
 '**/*.svg', '**/*.png', '**/*.jp(e)?g', '**/*.gif', '**/*.webp', '**/*.woff2', '**/*.woff',
 '**/*.ttf', '**/*.otf', '**/*.eot'
-]`<br />
-Step 7: include the new file/format extension in this array seperated by a comma. eg `'**/*.your-file-extension'`<br />
-Step 5: open `module.d.ts` which is located in the src folder<br />
-Step 6: add `declare module *.your-file-extension;` at the end of the file.<br />
+]`
+- Step 7: include the new file/format extension in this array seperated by a comma. eg `'**/*.your-file-extension'`
+- Step 8: open `module.d.ts` which is located in the src folder
+- Step 9: add `declare module *.your-file-extension;` at the end of the file.
 
-<h4>How to use assets in your app</h4>
+#### How to use assets in your app
 
-when this project is built, assets(images/fonts) are copied in to the dist folder. <br />
+when this project is built, assets(images/fonts) are copied in to the dist folder.\
 in your app, you have to copy these assets in to the build folder (eg. `dist` folder)
-of the app in order to be referenced and served correctly<br />
+of the app in order to be referenced and served correctly\
 for example you can do the following in your webpack config file
 
-`const CopyPlugin = require('copy-webpack-plugin');`
+```
+const CopyPlugin = require('copy-webpack-plugin');
 
-`module.exports = {`
-
+module.exports = {
     plugins: [
         new CopyPlugin({
             patterns: [
@@ -215,8 +168,8 @@ for example you can do the following in your webpack config file
             ]
         })
     ]
-
-`}`
+}
+```
 
 <h3>
     More documentation and features will follow
